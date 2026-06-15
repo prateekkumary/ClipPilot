@@ -1,0 +1,2 @@
+ALTER TABLE "User" ADD COLUMN "preferences" JSONB;
+ALTER TABLE "Workspace" ADD COLUMN "timezone" TEXT NOT NULL DEFAULT 'UTC';
