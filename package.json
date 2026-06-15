@@ -1,0 +1,68 @@
+{
+  "name": "clipflow-ai",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0 <23"
+  },
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "prisma generate",
+    "build": "next build",
+    "prestart": "node scripts/prepare-standalone.mjs",
+    "start": "node --env-file-if-exists=.env.local scripts/start-server.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "audit:controls": "node scripts/audit-controls.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run audit:controls && npm run build && npm audit",
+    "smoke": "node scripts/smoke-test.mjs",
+    "smoke:browser": "node scripts/browser-smoke.mjs",
+    "test:abac": "node --experimental-strip-types scripts/abac-test.ts",
+    "smoke:access": "node scripts/access-smoke.mjs",
+    "smoke:access:browser": "node scripts/access-browser-smoke.mjs",
+    "prisma:generate": "node --env-file-if-exists=.env.local node_modules/prisma/build/index.js generate",
+    "prisma:studio": "node --env-file-if-exists=.env.local node_modules/prisma/build/index.js studio",
+    "db:check": "node --env-file-if-exists=.env.local scripts/check-database.mjs",
+    "db:migrate": "node --env-file-if-exists=.env.local node_modules/prisma/build/index.js migrate dev",
+    "db:deploy": "node --env-file-if-exists=.env.local node_modules/prisma/build/index.js migrate deploy"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^7.21.0",
+    "@prisma/client": "^6.19.3",
+    "@radix-ui/react-slot": "^1.2.5",
+    "@supabase/ssr": "^0.12.0",
+    "@supabase/supabase-js": "^2.108.2",
+    "@upstash/ratelimit": "^2.0.8",
+    "@upstash/redis": "^1.38.0",
+    "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.40.0",
+    "lucide-react": "^0.475.0",
+    "next": "^16.2.9",
+    "next-auth": "^4.24.14",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "recharts": "^3.8.1",
+    "sonner": "^2.0.7",
+    "stripe": "^22.2.1",
+    "tailwind-merge": "^3.6.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.2.9",
+    "playwright-core": "^1.57.0",
+    "prisma": "^6.19.3",
+    "tailwindcss": "^4.3.1",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "postcss": "8.5.15",
+    "uuid": "11.1.1"
+  }
+}
